@@ -29,7 +29,7 @@ spec:
             runAsUser: 1000
           containers:
             - name: cleanup
-              image: docker.io/saurabhburnwal/printhub:0639346
+              image: docker.io/saurabhburnwal/printhub:b6ea8b1
               command: ["node", "src/cleanup.js"]
               env:
                 - name: TARGET_URL
