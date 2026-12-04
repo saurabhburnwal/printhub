@@ -1,0 +1,24 @@
+# Argo CD watches the k8s/ folder of this repository and keeps the cluster
+# the same as Git. Apply once:  kubectl apply -f argocd/application.yaml
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: printhub
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/saurabhburnwal/printhub.git
+    targetRevision: main
+    path: k8s
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: printhub
+  syncPolicy:
+    automated:
+      prune: true     # delete resources that were removed from Git
+      selfHeal: true  # undo manual changes made with kubectl
+    syncOptions:
+      - CreateNamespace=true
