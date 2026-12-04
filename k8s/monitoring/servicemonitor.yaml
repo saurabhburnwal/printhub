@@ -1,0 +1,17 @@
+# Tells Prometheus to scrape /metrics on every PrintHub pod every 15 seconds.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: printhub
+  namespace: printhub
+  labels:
+    app.kubernetes.io/part-of: printhub
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: printhub
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

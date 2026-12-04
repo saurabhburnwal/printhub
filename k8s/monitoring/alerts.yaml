@@ -1,0 +1,52 @@
+# Alert rules: Prometheus evaluates them and sends firing alerts to Alertmanager.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: printhub-alerts
+  namespace: printhub
+  labels:
+    app.kubernetes.io/part-of: printhub
+    release: monitoring
+spec:
+  groups:
+    - name: printhub
+      rules:
+        - alert: PrintHubAppDown
+          expr: absent(up{namespace="printhub", job="printhub"} == 1)
+          for: 1m
+          labels:
+            severity: critical
+          annotations:
+            summary: No PrintHub pod is answering
+            description: Prometheus could not scrape any PrintHub pod for 1 minute.
+
+        - alert: PrintHubRedisDown
+          expr: >
+            max(printhub_redis_up{namespace="printhub"}) == 0
+            or kube_deployment_status_replicas_available{namespace="printhub", deployment="redis"} == 0
+          for: 30s
+          labels:
+            severity: critical
+          annotations:
+            summary: Redis is down, students cannot send print jobs
+            description: The app pods cannot reach Redis, so the job routes return 503.
+
+        - alert: PrintHubHighErrorRate
+          expr: >
+            sum(rate(printhub_http_requests_total{namespace="printhub", status=~"5.."}[2m]))
+            / sum(rate(printhub_http_requests_total{namespace="printhub"}[2m])) > 0.05
+          for: 1m
+          labels:
+            severity: warning
+          annotations:
+            summary: More than 5% of requests are failing
+            description: '{{ $value | humanizePercentage }} of PrintHub requests returned a 5xx error.'
+
+        - alert: PrintHubQueueBacklog
+          expr: max(printhub_queue_pages{namespace="printhub"}) > 400
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: More than 400 pages are waiting to be printed
+            description: The print backlog has been above 400 pages for 2 minutes. Switch on another printer.

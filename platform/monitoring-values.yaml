@@ -1,0 +1,56 @@
+# Helm values for kube-prometheus-stack (Prometheus, Alertmanager, Grafana,
+# kube-state-metrics and node-exporter) on the local 3-node kind cluster.
+
+# kind does not expose these control-plane components to Prometheus, so
+# scraping them would only produce "target down" alerts.
+kubeEtcd:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeControllerManager:
+  enabled: false
+kubeProxy:
+  enabled: false
+
+prometheus:
+  prometheusSpec:
+    # Also pick up the ServiceMonitor and PrometheusRule that live in the
+    # printhub namespace (not only the chart's own ones).
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+    scrapeInterval: 15s
+    evaluationInterval: 15s
+    retention: 2d
+    resources:
+      requests:
+        cpu: 150m
+        memory: 400Mi
+      limits:
+        memory: 1Gi
+
+alertmanager:
+  alertmanagerSpec:
+    resources:
+      requests:
+        cpu: 20m
+        memory: 48Mi
+
+grafana:
+  # The admin login is read from a Secret made with kubectl, so the
+  # password never goes into the public repository.
+  admin:
+    existingSecret: grafana-admin
+    userKey: admin-user
+    passwordKey: admin-password
+  defaultDashboardsTimezone: browser
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      searchNamespace: ALL
+
+prometheus-node-exporter:
+  # kind nodes are Docker containers; the host root mount is not needed.
+  hostRootFsMount:
+    enabled: false
