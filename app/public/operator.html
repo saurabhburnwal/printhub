@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Operator console</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">PH</div>
+      <div>
+        <h1 data-shop-name>PrintHub</h1>
+        <p data-shop-tagline>Campus print shop</p>
+      </div>
+    </div>
+    <nav>
+      <a href="./">Send a job</a>
+      <a href="screen">Shop screen</a>
+      <a href="operator" class="active">Operator</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="card login" id="login-card">
+      <h2>Operator sign in</h2>
+      <p class="muted">Enter the shop PIN to run the printers.</p>
+      <form id="login-form">
+        <label for="pin">Operator PIN</label>
+        <input type="password" id="pin" inputmode="numeric" autocomplete="off">
+        <button type="submit" class="btn primary">Sign in</button>
+      </form>
+      <p class="error" id="login-error" hidden></p>
+    </section>
+
+    <div class="grid-2" id="console" hidden>
+      <section class="card">
+        <div class="queue-head">
+          <h2>Print queue</h2>
+          <span class="muted" id="queue-count">0 jobs</span>
+        </div>
+        <ul class="jobs" id="jobs"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Printer</h2>
+        <p class="muted">Choose your printer. Starting the next job marks the current one as ready for collection.</p>
+        <div class="printer-pick" id="printer-pick"></div>
+        <button class="btn primary" id="next-btn">Start next job</button>
+        <div class="last" id="last" hidden>
+          <p id="last-label">Started on printer</p>
+          <b id="last-job">P-000</b>
+          <small id="last-meta"></small>
+        </div>
+        <p class="error" id="next-error" hidden></p>
+        <p style="margin-top:18px"><button class="link-btn" id="sign-out">Sign out</button></p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="served-by" id="served-by"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/operator.js"></script>
+</body>
+</html>

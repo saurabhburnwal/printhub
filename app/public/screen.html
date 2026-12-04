@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shop screen</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="screen">
+  <header class="screen-head">
+    <div>
+      <h1 data-shop-name>PrintHub</h1>
+      <p data-shop-tagline>Campus print shop</p>
+    </div>
+    <div class="clock" id="clock">--:--</div>
+  </header>
+
+  <p class="notice" id="board-error" hidden></p>
+
+  <main>
+    <section>
+      <h2>Now printing</h2>
+      <div class="tiles" id="tiles"></div>
+    </section>
+    <section>
+      <h2>Up next</h2>
+      <ol class="list" id="next-list"></ol>
+    </section>
+    <section>
+      <h2>Ready for collection</h2>
+      <ul class="list ready" id="ready-list"></ul>
+    </section>
+  </main>
+
+  <div class="screen-stats">
+    <span>Jobs waiting<b id="b-waiting">0</b></span>
+    <span>Pages queued<b id="b-pages">0</b></span>
+    <span>Printed today<b id="b-printed">0</b></span>
+    <span>Average wait<b id="b-avg">0 min</b></span>
+  </div>
+
+  <footer class="served-by" id="served-by"></footer>
+
+  <script src="js/common.js"></script>
+  <script src="js/screen.js"></script>
+</body>
+</html>

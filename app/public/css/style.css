@@ -1,0 +1,151 @@
+/* PrintHub - one stylesheet for the submit page, display screen and operator console */
+:root {
+  --ink: #1d2433;
+  --muted: #5d6679;
+  --line: #dfe3ea;
+  --paper: #f5f2eb;
+  --card: #ffffff;
+  --navy: #1f2a44;
+  --navy-2: #2c3a5c;
+  --amber: #f2a623;
+  --amber-dark: #c9810a;
+  --green: #2e8b57;
+  --red: #c0392b;
+  --blue: #3867d6;
+  --radius: 10px;
+  font-family: "Segoe UI", "Noto Sans", Ubuntu, Arial, sans-serif;
+  color: var(--ink);
+}
+
+* { box-sizing: border-box; }
+button, input { font-family: inherit; }
+body { margin: 0; background: var(--paper); min-height: 100vh; display: flex; flex-direction: column; }
+h1, h2, h3 { margin: 0; }
+main { flex: 1; width: 100%; max-width: 1180px; margin: 0 auto; padding: 26px 24px; }
+.muted { color: var(--muted); }
+
+/* top bar */
+.topbar {
+  background: var(--navy); color: #fff; display: flex; align-items: center;
+  justify-content: space-between; padding: 14px 28px; border-bottom: 4px solid var(--amber);
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand-mark {
+  width: 44px; height: 44px; border-radius: 8px; background: var(--amber); color: var(--navy);
+  display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: .5px;
+}
+.brand h1 { font-size: 21px; font-weight: 700; }
+.brand p { margin: 2px 0 0; font-size: 13px; color: #c8d0e0; }
+.topbar nav { display: flex; gap: 6px; }
+.topbar nav a {
+  color: #dbe2f0; text-decoration: none; padding: 8px 14px; border-radius: 6px; font-size: 14px; font-weight: 600;
+}
+.topbar nav a:hover { background: var(--navy-2); }
+.topbar nav a.active { background: var(--amber); color: var(--navy); }
+
+/* cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; box-shadow: 0 1px 2px rgba(20, 30, 50, .05); }
+.card h2 { font-size: 18px; margin-bottom: 6px; }
+.grid-2 { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; align-items: start; }
+
+/* forms */
+form label { display: block; font-weight: 600; font-size: 14px; margin: 14px 0 6px; }
+form label span { font-weight: 400; color: var(--muted); }
+input[type=text], input[type=number], input[type=password] {
+  width: 100%; padding: 10px 12px; border: 1px solid #c9cfda; border-radius: 7px; font-size: 15px; background: #fbfbfd;
+}
+input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.modes { display: flex; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
+.modes label {
+  margin: 0; display: flex; align-items: center; gap: 8px; border: 1px solid #c9cfda; border-radius: 7px;
+  padding: 9px 14px; cursor: pointer; font-weight: 600;
+}
+.modes input { accent-color: var(--amber-dark); }
+.quote { margin: 16px 0 4px; padding: 10px 14px; background: #fff7e6; border: 1px dashed var(--amber); border-radius: 7px; font-size: 14px; }
+.quote b { font-size: 16px; }
+.btn {
+  display: inline-block; border: 0; border-radius: 7px; padding: 11px 20px; font-size: 15px; font-weight: 700; cursor: pointer;
+}
+.btn.primary { background: var(--navy); color: #fff; margin-top: 16px; }
+.btn.primary:hover { background: var(--navy-2); }
+.btn.primary:disabled { opacity: .6; cursor: wait; }
+.btn.light { background: #eef1f6; color: var(--ink); }
+.error { color: var(--red); font-weight: 600; margin: 12px 0 0; }
+.notice { background: #fdecea; color: var(--red); border: 1px solid #f5c6c0; border-radius: 7px; padding: 10px 14px; font-weight: 600; }
+
+/* job slip */
+.slip { position: relative; border-top: 6px solid var(--amber); }
+.slip .slip-label { text-transform: uppercase; letter-spacing: 1.5px; font-size: 12px; color: var(--muted); margin: 0; }
+.slip .slip-number { font-size: 56px; font-weight: 800; margin: 2px 0; font-family: "DejaVu Sans Mono", Consolas, monospace; color: var(--navy); }
+.slip .slip-title { margin: 0 0 6px; font-weight: 600; }
+.slip .slip-status { display: inline-block; padding: 6px 12px; border-radius: 20px; background: #eef1f6; font-weight: 700; font-size: 14px; }
+.slip.printing .slip-status { background: #e3ecff; color: var(--blue); }
+.slip.ready .slip-status { background: #e2f4ea; color: var(--green); }
+.slip dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 8px; }
+.slip dl div { background: #f7f8fb; border-radius: 7px; padding: 10px; }
+.slip dt { font-size: 12px; color: var(--muted); }
+.slip dd { margin: 4px 0 0; font-size: 20px; font-weight: 700; }
+
+/* side panel with printers */
+.printers { list-style: none; padding: 0; margin: 14px 0; display: grid; gap: 10px; }
+.printers li { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 8px; background: #f7f8fb; border-left: 5px solid var(--line); }
+.printers li.busy { border-left-color: var(--blue); }
+.printers li b { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 18px; }
+.printers li small { color: var(--muted); font-weight: 600; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; text-align: center; }
+.stats div { background: var(--navy); color: #fff; border-radius: 8px; padding: 10px 4px; }
+.stats b { display: block; font-size: 22px; color: var(--amber); }
+.stats span { font-size: 12px; color: #c8d0e0; }
+.prices { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+/* display screen */
+body.screen { background: #141b2d; color: #fff; }
+.screen-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 36px; background: var(--navy); border-bottom: 5px solid var(--amber); }
+.screen-head h1 { font-size: 30px; }
+.screen-head p { margin: 4px 0 0; color: #c8d0e0; }
+.clock { font-size: 38px; font-weight: 700; font-family: "DejaVu Sans Mono", Consolas, monospace; color: var(--amber); }
+.screen main { max-width: none; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 26px; padding: 28px 36px; }
+.screen h2 { font-size: 16px; text-transform: uppercase; letter-spacing: 2px; color: #9aa6c0; margin-bottom: 14px; }
+.tiles { display: grid; gap: 14px; }
+.tile { background: #1f2a44; border-radius: 12px; padding: 16px 22px; display: flex; justify-content: space-between; align-items: center; border-left: 8px solid var(--blue); }
+.tile p { margin: 0; font-size: 20px; color: #c8d0e0; font-weight: 600; }
+.tile b { font-size: 46px; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+.tile b.idle { color: #55607a; font-size: 26px; }
+.tile.off { border-left-color: #3a4560; }
+.tile.flash { animation: flash 1.6s ease-out 2; }
+@keyframes flash { 0% { background: var(--amber); } 100% { background: #1f2a44; } }
+.list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.list li { background: #1f2a44; border-radius: 8px; padding: 12px 16px; display: flex; justify-content: space-between; font-size: 24px; font-weight: 700; font-family: "DejaVu Sans Mono", Consolas, monospace; }
+.list li span { font-size: 14px; color: #9aa6c0; font-family: inherit; align-self: center; }
+.list.ready li { border-left: 6px solid var(--green); }
+.list li.empty { font-size: 16px; color: #7d89a3; font-weight: 400; }
+.screen-stats { display: flex; justify-content: center; gap: 60px; padding: 16px; background: #1a2238; font-size: 16px; color: #9aa6c0; }
+.screen-stats b { color: var(--amber); font-size: 26px; margin-left: 10px; }
+body.screen .notice { margin: 16px 36px 0; }
+
+/* operator console */
+.login { max-width: 420px; margin: 30px auto; }
+.printer-pick { display: flex; gap: 8px; margin: 14px 0; flex-wrap: wrap; }
+.printer-pick button { border: 1px solid #c9cfda; background: #fff; border-radius: 7px; padding: 9px 14px; font-weight: 700; cursor: pointer; }
+.printer-pick button.on { background: var(--amber); border-color: var(--amber-dark); }
+.last { margin-top: 16px; padding: 14px; background: #f7f8fb; border-radius: 8px; }
+.last p { margin: 0; color: var(--muted); font-size: 13px; }
+.last b { display: block; font-size: 34px; font-family: "DejaVu Sans Mono", Consolas, monospace; color: var(--navy); }
+.queue-head { display: flex; justify-content: space-between; align-items: baseline; }
+.jobs { list-style: none; padding: 0; margin: 12px 0 0; max-height: 470px; overflow: auto; }
+.jobs li { display: grid; grid-template-columns: 80px 1fr auto; gap: 12px; align-items: center; padding: 9px 4px; border-bottom: 1px solid var(--line); font-size: 14px; }
+.jobs li b { font-family: "DejaVu Sans Mono", Consolas, monospace; }
+.jobs li small { color: var(--muted); }
+.jobs li.empty { display: block; color: var(--muted); }
+.tag { display: inline-block; font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 10px; margin-left: 6px; background: #eef1f6; }
+.tag.color { background: #fde7f1; color: #b0306c; }
+.link-btn { background: none; border: 0; color: var(--blue); cursor: pointer; padding: 0; font-size: 14px; }
+
+/* footer: which pod answered */
+.served-by { display: flex; justify-content: space-between; padding: 9px 28px; font-size: 13px; background: #e8e4da; color: #4a5263; }
+body.screen .served-by { background: #0e1422; color: #7d89a3; }
+
+@media (max-width: 900px) {
+  .grid-2, .screen main { grid-template-columns: 1fr; }
+}
