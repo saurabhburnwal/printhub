@@ -57,11 +57,17 @@ function jobItem(j) {
     tag.textContent = 'Colour';
     info.append(tag);
   }
+  if (j.duplex) {
+    const tag = document.createElement('em');
+    tag.className = 'tag duplex';
+    tag.textContent = 'Double-sided';
+    info.append(tag);
+  }
   const who = document.createElement('small');
   who.textContent = ` ${j.name || 'Walk-in'} · ${j.pages} p × ${j.copies}`;
   info.append(document.createElement('br'), who);
   const pages = document.createElement('small');
-  pages.textContent = `${j.printPages} pages · ${rupees(j.cost)}`;
+  pages.textContent = `${j.printPages} pages · ${j.sheets} sheets · ${rupees(j.cost)}`;
   li.append(bold(j.job), info, pages);
   return li;
 }

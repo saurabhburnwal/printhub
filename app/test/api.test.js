@@ -127,3 +127,16 @@ test('metrics endpoint exposes print shop metrics', async (t) => {
   assert.match(res.text, /printhub_redis_up 1/);
   assert.match(res.text, /printhub_http_requests_total/);
 });
+
+test('double-sided jobs use fewer sheets and are marked for the operator', async (t) => {
+  const app = await startApp();
+  t.after(app.close);
+  const job = await app.call('POST', '/api/jobs', { body: { title: 'Thesis', pages: 9, copies: 2, duplex: true } });
+  assert.equal(job.status, 201);
+  assert.equal(job.body.printPages, 18);
+  assert.equal(job.body.sheets, 10);
+  assert.equal(job.body.cost, 36);
+  const queue = await app.call('GET', '/api/operator/queue', { pin: PIN });
+  assert.equal(queue.body.jobs[0].duplex, true);
+  assert.equal(queue.body.jobs[0].sheets, 10);
+});

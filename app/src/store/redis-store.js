@@ -23,7 +23,9 @@ function toJob(hash) {
     pages: Number(hash.pages),
     copies: Number(hash.copies),
     color: hash.color === 'true',
+    duplex: hash.duplex === 'true',
     printPages: Number(hash.printPages),
+    sheets: Number(hash.sheets) || Number(hash.printPages),
     cost: Number(hash.cost),
     submittedAt: Number(hash.submittedAt),
     status: hash.status,
@@ -61,7 +63,7 @@ class RedisStore {
   }
 
   addJob(job, score) {
-    const record = { ...job, color: String(job.color), status: 'queued' };
+    const record = { ...job, color: String(job.color), duplex: String(job.duplex === true), status: 'queued' };
     return this.run(async (c) => {
       unwrap(await c.multi()
         .hset(jobKey(job.id), record)

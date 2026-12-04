@@ -49,6 +49,7 @@
             <label><input type="radio" name="mode" value="bw" checked> Black &amp; white</label>
             <label><input type="radio" name="mode" value="color"> Colour</label>
           </div>
+          <label class="check"><input type="checkbox" id="duplex"> Print on both sides <span>(double-sided, saves paper)</span></label>
           <p class="quote" id="quote">Estimated cost: <b>₹0</b></p>
           <button type="submit" class="btn primary" id="send-btn">Send to printer queue</button>
         </form>
@@ -65,6 +66,7 @@
           <div><dt>Pages ahead</dt><dd id="slip-pages">0</dd></div>
           <div><dt>Estimated wait</dt><dd id="slip-wait">-</dd></div>
           <div><dt>Amount to pay</dt><dd id="slip-cost">₹0</dd></div>
+          <div><dt>Sheets of paper</dt><dd id="slip-sheets">-</dd></div>
         </dl>
         <button class="btn light" id="new-job">Send another job</button>
       </section>

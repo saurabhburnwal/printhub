@@ -34,6 +34,7 @@ function parseJob(body = {}) {
       pages,
       copies,
       color: body.color === true,
+      duplex: body.duplex === true,
     },
   };
 }
@@ -41,6 +42,13 @@ function parseJob(body = {}) {
 // Printed pages (sides) for the job: what the printer actually has to print.
 function printPages(job) {
   return job.pages * job.copies;
+}
+
+// Sheets of paper used. Double-sided printing puts two pages on each sheet;
+// an odd page count still needs a whole sheet for the last page.
+function sheetsNeeded(job) {
+  if (!job.duplex) return job.pages * job.copies;
+  return Math.ceil(job.pages / 2) * job.copies;
 }
 
 // Price in rupees: every printed side costs the black-and-white or colour rate.
@@ -55,5 +63,5 @@ function estimateWaitMinutes(pagesAhead, printers, pagesPerMinute) {
 }
 
 module.exports = {
-  JOB_ID, LIMITS, formatJobId, cleanText, parseJob, printPages, jobCost, estimateWaitMinutes,
+  JOB_ID, LIMITS, formatJobId, cleanText, parseJob, printPages, sheetsNeeded, jobCost, estimateWaitMinutes,
 };

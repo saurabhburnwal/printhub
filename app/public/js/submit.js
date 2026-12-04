@@ -11,6 +11,7 @@ function readForm() {
     pages: Number(document.getElementById('pages').value),
     copies: Number(document.getElementById('copies').value),
     color: form.querySelector('input[name=mode]:checked').value === 'color',
+    duplex: document.getElementById('duplex').checked,
   };
 }
 
@@ -19,8 +20,10 @@ function updateQuote() {
   const job = readForm();
   const sides = (job.pages || 0) * (job.copies || 0);
   const rate = job.color ? shop.prices.color : shop.prices.bw;
+  const sheets = job.duplex ? Math.ceil((job.pages || 0) / 2) * (job.copies || 0) : sides;
   document.getElementById('quote').replaceChildren(
-    'Estimated cost: ', bold(rupees(sides * rate)), ` (${sides} printed pages × ${rupees(rate)})`,
+    'Estimated cost: ', bold(rupees(sides * rate)), ` (${sides} printed pages × ${rupees(rate)}) · `,
+    bold(`${sheets} sheet${sheets === 1 ? '' : 's'}`), job.duplex ? ' of paper, double-sided' : ' of paper',
   );
 }
 
@@ -82,7 +85,8 @@ form.addEventListener('submit', async (event) => {
   localStorage.setItem(SAVED, res.data.job);
   form.reset();
   updateQuote();
-  showSlip(res.data.job, `${job.title.trim()} · ${job.pages} page(s) × ${job.copies}${job.color ? ' · colour' : ''}`);
+  showSlip(res.data.job, `${job.title.trim()} · ${job.pages} page(s) × ${job.copies}${job.color ? ' · colour' : ''}${job.duplex ? ' · double-sided' : ''}`);
+  document.getElementById('slip-sheets').textContent = String(res.data.sheets);
   renderStatus({ status: 'queued', ...res.data });
   refreshPrinters();
 });

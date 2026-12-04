@@ -6,7 +6,7 @@ const express = require('express');
 const { createMetrics } = require('./metrics');
 const { StoreDownError } = require('./store/errors');
 const {
-  JOB_ID, formatJobId, parseJob, printPages, jobCost, estimateWaitMinutes,
+  JOB_ID, formatJobId, parseJob, printPages, sheetsNeeded, jobCost, estimateWaitMinutes,
 } = require('./jobs');
 
 function pinMatches(given, expected) {
@@ -73,17 +73,21 @@ function createApp({ store, config, logger = console }) {
       ...job,
       id,
       printPages: printPages(job),
+      sheets: sheetsNeeded(job),
       cost: jobCost(job, config.prices),
       submittedAt: now,
     };
     await store.addJob(record, now);
     metrics.jobsSubmitted.inc({ mode: job.color ? 'color' : 'bw' });
+    metrics.sheetsUsed.inc({ sides: job.duplex ? 'double' : 'single' }, record.sheets);
     return res.status(201).json({
       job: id,
       ahead: before.jobs,
       pagesAhead: before.pages,
       estimatedWaitMinutes: eta(before.pages),
       printPages: record.printPages,
+      sheets: record.sheets,
+      duplex: job.duplex,
       cost: record.cost,
       submittedAt: now,
     });
@@ -153,6 +157,7 @@ function createApp({ store, config, logger = console }) {
       name: job.name,
       printPages: job.printPages,
       color: job.color,
+      duplex: job.duplex,
       printer,
       finished,
       waitedSeconds: Math.round(waitedSeconds),
@@ -164,7 +169,8 @@ function createApp({ store, config, logger = console }) {
     res.json({
       jobs: jobs.map((j) => ({
         job: j.id, name: j.name, title: j.title, pages: j.pages, copies: j.copies,
-        color: j.color, printPages: j.printPages, cost: j.cost, submittedAt: j.submittedAt,
+        color: j.color, duplex: j.duplex, printPages: j.printPages, sheets: j.sheets,
+        cost: j.cost, submittedAt: j.submittedAt,
       })),
     });
   });

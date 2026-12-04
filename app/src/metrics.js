@@ -44,6 +44,13 @@ function createMetrics({ store, config }) {
     registers,
   });
 
+  const sheetsUsed = new client.Counter({
+    name: 'printhub_sheets_used_total',
+    help: 'Sheets of paper needed by submitted jobs, single or double-sided',
+    labelNames: ['sides'],
+    registers,
+  });
+
   const waitTime = new client.Histogram({
     name: 'printhub_wait_seconds',
     help: 'Time between submitting a job and a printer starting it',
@@ -109,7 +116,7 @@ function createMetrics({ store, config }) {
     next();
   }
 
-  return { registry, middleware, jobsSubmitted, jobsStarted, pagesPrinted, waitTime };
+  return { registry, middleware, jobsSubmitted, jobsStarted, pagesPrinted, sheetsUsed, waitTime };
 }
 
 module.exports = { createMetrics };

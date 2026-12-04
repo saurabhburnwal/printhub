@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const {
-  formatJobId, cleanText, parseJob, jobCost, estimateWaitMinutes, JOB_ID,
+  formatJobId, cleanText, parseJob, jobCost, sheetsNeeded, estimateWaitMinutes, JOB_ID,
 } = require('../src/jobs');
 
 const PRICES = { bw: 2, color: 10 };
@@ -40,4 +40,11 @@ test('job input is cleaned and checked', () => {
   assert.match(parseJob({ title: 'Notes', pages: 0 }).error, /Pages/);
   assert.match(parseJob({ title: 'Notes', pages: 2.5 }).error, /Pages/);
   assert.match(parseJob({ title: 'Notes', pages: 5, copies: 11 }).error, /Copies/);
+});
+
+test('double-sided jobs need half the sheets, rounded up', () => {
+  assert.equal(sheetsNeeded({ pages: 4, copies: 1, duplex: true }), 2);
+  assert.equal(sheetsNeeded({ pages: 5, copies: 2, duplex: true }), 6);
+  assert.equal(sheetsNeeded({ pages: 1, copies: 3, duplex: true }), 3);
+  assert.equal(sheetsNeeded({ pages: 5, copies: 2, duplex: false }), 10);
 });

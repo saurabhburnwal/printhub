@@ -82,7 +82,7 @@ input:focus { outline: 2px solid var(--amber); border-color: var(--amber); }
 .slip .slip-status { display: inline-block; padding: 6px 12px; border-radius: 20px; background: #eef1f6; font-weight: 700; font-size: 14px; }
 .slip.printing .slip-status { background: #e3ecff; color: var(--blue); }
 .slip.ready .slip-status { background: #e2f4ea; color: var(--green); }
-.slip dl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 18px 0 8px; }
+.slip dl { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 18px 0 8px; }
 .slip dl div { background: #f7f8fb; border-radius: 7px; padding: 10px; }
 .slip dt { font-size: 12px; color: var(--muted); }
 .slip dd { margin: 4px 0 0; font-size: 20px; font-weight: 700; }
@@ -140,6 +140,9 @@ body.screen .notice { margin: 16px 36px 0; }
 .jobs li.empty { display: block; color: var(--muted); }
 .tag { display: inline-block; font-style: normal; font-size: 11px; font-weight: 700; padding: 2px 7px; border-radius: 10px; margin-left: 6px; background: #eef1f6; }
 .tag.color { background: #fde7f1; color: #b0306c; }
+.tag.duplex { background: #e2f4ea; color: #2e8b57; }
+.check { display: flex !important; align-items: center; gap: 9px; margin-top: 14px !important; cursor: pointer; }
+.check input { width: 17px; height: 17px; accent-color: var(--amber-dark); }
 .link-btn { background: none; border: 0; color: var(--blue); cursor: pointer; padding: 0; font-size: 14px; }
 
 /* footer: which pod answered */
