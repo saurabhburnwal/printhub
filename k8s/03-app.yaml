@@ -1,0 +1,109 @@
+# The PrintHub web app: 3 replicas behind one ClusterIP Service.
+# The image tag is updated by the CI/CD pipeline on every release.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: printhub
+  namespace: printhub
+  labels:
+    app.kubernetes.io/name: printhub
+    app.kubernetes.io/part-of: printhub
+spec:
+  replicas: 3
+  revisionHistoryLimit: 5
+  minReadySeconds: 5
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1        # add one new pod at a time
+      maxUnavailable: 0  # never go below 3 ready pods during an update
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: printhub
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: printhub
+        app.kubernetes.io/part-of: printhub
+    spec:
+      terminationGracePeriodSeconds: 20
+      # spread the replicas over the two worker nodes
+      topologySpreadConstraints:
+        - maxSkew: 1
+          topologyKey: kubernetes.io/hostname
+          whenUnsatisfiable: ScheduleAnyway
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: printhub
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: printhub
+          image: docker.io/saurabhburnwal/printhub:latest
+          ports:
+            - name: http
+              containerPort: 3000
+          envFrom:
+            - configMapRef:
+                name: printhub-config
+          env:
+            - name: OPERATOR_PIN
+              valueFrom:
+                secretKeyRef:
+                  name: printhub-secret
+                  key: OPERATOR_PIN
+            - name: POD_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+            - name: NODE_NAME
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 6
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: printhub
+  namespace: printhub
+  labels:
+    app.kubernetes.io/name: printhub
+    app.kubernetes.io/part-of: printhub
+spec:
+  type: ClusterIP
+  selector:
+    app.kubernetes.io/name: printhub
+  ports:
+    - name: http
+      port: 80
+      targetPort: http

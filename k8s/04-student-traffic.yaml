@@ -1,0 +1,54 @@
+# Student traffic generator: imitates students sending print jobs and the
+# three printers working through them, so the dashboard always has live
+# data. Same image as the app, different start command.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: student-traffic
+  namespace: printhub
+  labels:
+    app.kubernetes.io/name: student-traffic
+    app.kubernetes.io/part-of: printhub
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: student-traffic
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: student-traffic
+        app.kubernetes.io/part-of: printhub
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+      containers:
+        - name: traffic
+          image: docker.io/saurabhburnwal/printhub:latest
+          command: ["node", "src/traffic.js"]
+          env:
+            - name: TARGET_URL
+              value: http://printhub
+            - name: PHASE_MINUTES
+              value: "5"
+            - name: PRINTERS
+              valueFrom:
+                configMapKeyRef:
+                  name: printhub-config
+                  key: PRINTERS
+            - name: OPERATOR_PIN
+              valueFrom:
+                secretKeyRef:
+                  name: printhub-secret
+                  key: OPERATOR_PIN
+          resources:
+            requests:
+              cpu: 20m
+              memory: 48Mi
+            limits:
+              cpu: 200m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
