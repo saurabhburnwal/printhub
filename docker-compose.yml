@@ -1,0 +1,16 @@
+# Local run only: PrintHub + Redis on http://localhost:3100.
+# The PIN here is a throwaway local value; the cluster reads it from a Secret.
+services:
+  app:
+    build: ./app
+    ports:
+      - "3100:3000"
+    environment:
+      REDIS_URL: redis://redis:6379
+      OPERATOR_PIN: "2468"
+      SHOP_NAME: PrintHub (local)
+    depends_on:
+      - redis
+  redis:
+    image: redis:7.4-alpine
+    command: ["redis-server", "--appendonly", "yes"]
