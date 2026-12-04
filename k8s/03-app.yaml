@@ -42,7 +42,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: printhub
-          image: docker.io/saurabhburnwal/printhub:0639346
+          image: docker.io/saurabhburnwal/printhub:152caa7
           ports:
             - name: http
               containerPort: 3000

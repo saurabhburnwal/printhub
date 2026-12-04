@@ -25,7 +25,7 @@ spec:
         runAsUser: 1000
       containers:
         - name: traffic
-          image: docker.io/saurabhburnwal/printhub:0639346
+          image: docker.io/saurabhburnwal/printhub:152caa7
           command: ["node", "src/traffic.js"]
           env:
             - name: TARGET_URL
