@@ -844,7 +844,7 @@ data:
                 "type": "prometheus",
                 "uid": "prometheus"
               },
-              "expr": "sum by (status) (rate(printhub_http_requests_total{namespace=\"printhub\"}[1m]))",
+              "expr": "sum by (status) (rate(printhub_http_requests_total{namespace=\"printhub\"}[1m])) > 0",
               "legendFormat": "{{status}}",
               "refId": "A"
             }
@@ -859,7 +859,7 @@ data:
                 "showPoints": "never",
                 "spanNulls": true,
                 "stacking": {
-                  "mode": "normal",
+                  "mode": "none",
                   "group": "A"
                 }
               },
