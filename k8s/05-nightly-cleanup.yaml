@@ -1,5 +1,6 @@
-# The print shop closes at 10 PM. This CronJob clears the day's queue at
-# 22:00 India time so job numbers start again from P-001 the next morning.
+# During exam weeks the print shop stays open until 1 AM. This CronJob clears
+# the day's queue at 01:00 India time, after the shop closes, so job numbers
+# start again from P-001 the next morning.
 apiVersion: batch/v1
 kind: CronJob
 metadata:
@@ -9,7 +10,7 @@ metadata:
     app.kubernetes.io/name: nightly-cleanup
     app.kubernetes.io/part-of: printhub
 spec:
-  schedule: "0 22 * * *"
+  schedule: "0 1 * * *"
   timeZone: Asia/Kolkata
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
