@@ -48,7 +48,7 @@ function printPages(job) {
 // an odd page count still needs a whole sheet for the last page.
 function sheetsNeeded(job) {
   if (!job.duplex) return job.pages * job.copies;
-  return Math.floor(job.pages / 2) * job.copies;
+  return Math.ceil(job.pages / 2) * job.copies;
 }
 
 // Price in rupees: every printed side costs the black-and-white or colour rate.
